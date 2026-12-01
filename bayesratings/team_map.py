@@ -12,6 +12,20 @@ import numpy as np
 from scipy.optimize import minimize
 from scipy.special import expit, log_expit
 
+# Box bounds on the log margin scale (points per logit of edge) and the log
+# margin sd (points). On a full schedule these never bind: a season of NFL
+# games fits roughly 8 to 15 points per logit and a 12 to 15 point sd. They
+# matter when a fit sees only a game or two. A single margin can then be matched exactly with
+# a near-zero edge times a huge scale, so the sd runs to zero, log(sd) runs
+# to minus infinity, the objective has no minimum and exp() overflows. The
+# optimizer then stops wherever floating point lets it, which differs by CPU.
+# FTOL is tighter than scipy's default (about 2e-9) so a small, badly
+# conditioned fit runs to its minimum instead of stalling early. On a full
+# schedule it moves chances by well under 1e-3 and costs no real time.
+LOG_MS_BOUNDS = (np.log(0.1), np.log(100.0))
+LOG_SM_BOUNDS = (np.log(1.0), np.log(100.0))
+FTOL = 1e-12
+
 
 def fit(hi, ai, y, m, w, rw, neu, X, T, sig, use_margin, x0, homesep=False):
     """MAP of the production likelihood.
@@ -63,9 +77,15 @@ def fit(hi, ai, y, m, w, rw, neu, X, T, sig, use_margin, x0, homesep=False):
         return obj, np.r_[gr, gh, gms, gsm, gb, gls, ghm]
 
     bounds = [(None, None)] * len(x0)
+    bounds[T + 1] = LOG_MS_BOUNDS
+    bounds[T + 2] = LOG_SM_BOUNDS
+    # A warm start must lie inside the bounds.
+    x0 = np.array(x0, dtype=float)
+    x0[T + 1] = np.clip(x0[T + 1], *LOG_MS_BOUNDS)
+    x0[T + 2] = np.clip(x0[T + 2], *LOG_SM_BOUNDS)
     bounds[T + 3 + P] = (np.log(sig), np.log(sig))
     if not homesep:
         bounds[T + 4 + P] = (0.0, 0.0)
     res = minimize(f, x0, jac=True, method="L-BFGS-B", bounds=bounds,
-                   options={"maxiter": 1000})
+                   options={"maxiter": 1000, "ftol": FTOL})
     return res.x
