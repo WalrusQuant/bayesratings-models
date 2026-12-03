@@ -563,6 +563,18 @@ def test_main_refits_builds_state_and_refreshes(tmp_path, monkeypatch):
     c.commit()
     c.close()
 
+    # Game 900 starts 2026-12-01. Freeze the clock _main passes to refresh on
+    # the --date day so that start is still upcoming.
+    frozen = datetime(2026, 11, 24, 18, 0, tzinfo=timezone.utc)
+
+    class _FrozenDateTime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            if tz is None:
+                return frozen.replace(tzinfo=None)
+            return frozen.astimezone(tz)
+
+    monkeypatch.setattr(mp, "datetime", _FrozenDateTime)
     monkeypatch.setattr(mp, "MIN_PUBLISH_GAMES", 10)
     assert mp._main(["--db", str(path), "--date", "2026-11-24"]) == 0
 
