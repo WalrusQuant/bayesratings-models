@@ -10,10 +10,10 @@ The most common mistake. The standard site API v2 path for standings returns onl
 
 ```bash
 # WRONG: Returns stub { "fullViewLink": {...} }
-curl "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/standings"
+curl "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/standings"
 
 # CORRECT: Returns full standings with records and stats
-curl "https://site.api.espn.com/apis/v2/sports/basketball/nba/standings"
+curl "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings"
 ```
 
 Note the difference: `/apis/v2/` vs `/apis/site/v2/`.
@@ -59,7 +59,7 @@ The Site API and Core API have different path structures:
 
 ```bash
 # Site API: /sports/{sport}/{league}/
-curl "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams"
+curl "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams"
 
 # Core API: /sports/{sport}/leagues/{league}/
 curl "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/teams"
@@ -210,7 +210,7 @@ Best practices for direct ESPN API usage:
 If you need comprehensive game data from one request, use:
 
 ```bash
-curl "https://site.api.espn.com/apis/site/v2/sports/{sport}/{league}/summary?event={id}"
+curl "https://site.web.api.espn.com/apis/site/v2/sports/{sport}/{league}/summary?event={id}"
 ```
 
 This returns boxscore, plays, leaders, broadcasts, predictor, and more in a single response. The CDN `/game` endpoint is even richer (includes win probability and drives for football).

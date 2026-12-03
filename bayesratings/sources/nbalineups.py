@@ -17,7 +17,7 @@ from .common import Missing, Players, Teams, http_get, js, resolved, robots_allo
 from .espn_extra import _games
 
 URL = "https://stats.nba.com/js/data/leaders/00_daily_lineups_{d}.json"
-DEPTH = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/{espn_id}/depthcharts"
+DEPTH = "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/{espn_id}/depthcharts"
 SRC = "nbalineups"
 EASTERN = ZoneInfo("America/New_York")
 SLOTS = ("PG", "SG", "SF", "PF", "C")
