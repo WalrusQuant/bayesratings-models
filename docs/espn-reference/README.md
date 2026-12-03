@@ -5,6 +5,10 @@ repo so the field notes resolve without another checkout. Treat these four
 files as reference. The client that this package actually calls is
 `bayesratings/espn.py`.
 
+Site API examples in this catalog use `https://site.web.api.espn.com`.
+`https://site.api.espn.com` returns HTTP 403 from some networks; the paths
+are the same. `https://sports.core.api.espn.com` is unchanged.
+
 - `endpoints.md` — every ESPN endpoint by domain (scoreboard, teams, summary, standings…)
 - `gotchas.md` — the numbered pitfalls the plan docs cite (#7 pagination, #9 athlete
   availability, #11 season-year convention, #14 rate limits, etc.)
@@ -20,7 +24,7 @@ that file is the verified-against-reality record.
 ## Four-majors quick reference (what the games parser needs)
 
 The scoreboard endpoint is uniform across sports:
-`https://site.api.espn.com/apis/site/v2/sports/{sport}/{league}/scoreboard`
+`https://site.web.api.espn.com/apis/site/v2/sports/{sport}/{league}/scoreboard`
 and the response shape (`events[].competitions[].competitors[]` with `homeAway`,
 `team.id`, `score` as a **string**, `status.type.completed`) is the same for all four.
 Only three things differ per sport:

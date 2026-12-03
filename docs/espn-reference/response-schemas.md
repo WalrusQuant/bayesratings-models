@@ -6,7 +6,7 @@ Example JSON structures for the most commonly used endpoints. All examples are t
 
 ## Scoreboard
 
-**Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/{sport}/{league}/scoreboard`
+**Endpoint:** `GET https://site.web.api.espn.com/apis/site/v2/sports/{sport}/{league}/scoreboard`
 
 ```json
 {
@@ -103,7 +103,7 @@ Example JSON structures for the most commonly used endpoints. All examples are t
 
 ## Teams
 
-**Endpoint:** `GET https://site.api.espn.com/apis/site/v2/sports/{sport}/{league}/teams`
+**Endpoint:** `GET https://site.web.api.espn.com/apis/site/v2/sports/{sport}/{league}/teams`
 
 ```json
 {
@@ -253,7 +253,7 @@ This is the richest single-request endpoint. Returns:
 
 ## Standings
 
-**Endpoint:** `GET https://site.api.espn.com/apis/v2/sports/{sport}/{league}/standings`
+**Endpoint:** `GET https://site.web.api.espn.com/apis/v2/sports/{sport}/{league}/standings`
 
 ```json
 {

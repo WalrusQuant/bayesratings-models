@@ -232,7 +232,7 @@ not grant rights to the data.
 
 | Source | Used for | Where |
 | --- | --- | --- |
-| ESPN site API (`site.api.espn.com`) | Games, scores, boxes, rosters, probables, ESPN's betting block | `bayesratings/espn.py` |
+| ESPN site API (`site.web.api.espn.com`) | Games, scores, boxes, rosters, probables, ESPN's betting block | `bayesratings/espn.py` |
 | MLB Stats API (`statsapi.mlb.com`) | 40-man rosters, transactions, probable pitchers, lineups, extra box counts | `bayesratings/sources/mlb.py`, `mlb_box.py` |
 | Baseball Savant | Batted balls (public search CSV) | `bayesratings/sources/mlb_statcast.py` |
 | Daily Faceoff | NHL starting goalies and line combinations | `bayesratings/sources/dfo.py` |

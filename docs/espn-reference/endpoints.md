@@ -4,7 +4,7 @@ Complete reference of every ESPN API endpoint organized by domain and resource t
 
 ## Site API v2 (Scores, Teams, News)
 
-**Pattern:** `https://site.api.espn.com/apis/site/v2/sports/{sport}/{league}/{resource}`
+**Pattern:** `https://site.web.api.espn.com/apis/site/v2/sports/{sport}/{league}/{resource}`
 
 ### Scoreboard & Schedule
 
@@ -66,7 +66,7 @@ Complete reference of every ESPN API endpoint organized by domain and resource t
 **The `/apis/site/v2/` standings endpoint returns only a stub.** Use this path instead:
 
 ```
-https://site.api.espn.com/apis/v2/sports/{sport}/{league}/standings
+https://site.web.api.espn.com/apis/v2/sports/{sport}/{league}/standings
 ```
 
 Optional params: `?season={year}`
@@ -75,7 +75,7 @@ Optional params: `?season={year}`
 
 ## Site API v3 (Enriched Scoreboard)
 
-**Pattern:** `https://site.api.espn.com/apis/site/v3/sports/{sport}/{league}/{resource}`
+**Pattern:** `https://site.web.api.espn.com/apis/site/v3/sports/{sport}/{league}/{resource}`
 
 | Endpoint | Description |
 |----------|-------------|

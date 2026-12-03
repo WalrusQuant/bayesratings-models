@@ -16,7 +16,9 @@ from zoneinfo import ZoneInfo
 
 from .config import user_agent
 
-SITE_API = "https://site.api.espn.com/apis/site/v2/sports"
+# site.web.api.espn.com serves these paths. site.api.espn.com returns 403
+# from some networks.
+SITE_API = "https://site.web.api.espn.com/apis/site/v2/sports"
 _EASTERN = ZoneInfo("America/New_York")
 # The pipeline's clock: game_date and "today" use Central time. Eastern
 # survives only where ESPN's ?dates= buckets key on it.
