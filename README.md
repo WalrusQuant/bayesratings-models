@@ -9,6 +9,13 @@ The code is open-sourced under the GNU Affero General Public License v3.0.
 See `LICENSE`. The license covers this code. Each data source has its own
 terms, and those apply to whoever runs the fetchers.
 
+## Relationship to bayesRatings
+
+`bayesratings-models` is an independent, open-source standalone model
+repository extracted from the bayesRatings site. Changes here, including
+community pull requests, are not automatically ported to or synced with the
+live site. Changes on the live site are not automatically ported here.
+
 ## What is included
 
 Every league gets ESPN scoreboards and box scores, a Stan team rating, a
